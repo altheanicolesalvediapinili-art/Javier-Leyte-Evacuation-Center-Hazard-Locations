@@ -1,145 +1,225 @@
+
 // ========================================
 // JAVIER, LEYTE HAZARD & EVACUATION WEBGIS
 // ========================================
 
-// DATA
+// DATA FROM THE UPLOADED CSV
 const records = [
   {
-    category:"Municipal Compound", risk:"Civic / Command",
+    category:"Municipal Compound",
+    subcategory:"Command Center (New Bldg.)",
+    risk:"Civic / Command",
     name:"Javier Municipal Hall / MDRRMO Command Post (New Bldg.)",
-    barangay:"Poblacion Zone 1", lat:10.79443, lng:124.93571,
+    barangay:"Poblacion Zone 1",
+    lat:10.79443,
+    lng:124.93571,
     nearest:"",
-    notes:"New Municipal Building housing the MDRRMO Operations Center and primary emergency dispatch hub."
+    notes:"10° 47′ 40″ N, 124° 56′ 09″ E; New Municipal Building housing the MDRRMO Operations Center and primary emergency dispatch hub."
   },
   {
-    category:"Municipal Compound", risk:"Civic / Compound",
+    category:"Municipal Compound",
+    subcategory:"Municipal Compound (Old Bldg.)",
+    risk:"Civic / Compound",
     name:"Javier Old Municipal Building",
-    barangay:"Poblacion Zone 1", lat:10.79422, lng:124.93597,
+    barangay:"Poblacion Zone 1",
+    lat:10.79422,
+    lng:124.93597,
     nearest:"",
-    notes:"Adjacent civic building inside the Javier Municipal Compound."
+    notes:"10° 47′ 39″ N, 124° 56′ 10″ E; Adjacent civic building inside the Javier Municipal Compound supporting administrative and relief logistics."
   },
   {
-    category:"Flood", risk:"High",
-    name:"Brgy. Picas Norte", barangay:"Picas Norte",
-    lat:10.7747, lng:124.9888,
+    category:"Flood",
+    subcategory:"Flood-Prone Area",
+    risk:"High",
+    name:"Brgy. Picas Norte",
+    barangay:"Picas Norte",
+    lat:10.7747,
+    lng:124.9888,
     nearest:"Javier Municipal Evacuation Center in Brgy. Sta. Cruz (4.24 km W)",
-    notes:"Coastal and Bito River floodplain; prone to river swelling and storm surge."
+    notes:"Coastal and Bito River floodplain (~4.5 m ASL); prone to river swelling and storm surge."
   },
   {
-    category:"Flood", risk:"High",
-    name:"Brgy. Batug", barangay:"Batug",
-    lat:10.7775, lng:124.9952,
+    category:"Flood",
+    subcategory:"Flood-Prone Area",
+    risk:"High",
+    name:"Brgy. Batug",
+    barangay:"Batug",
+    lat:10.7775,
+    lng:124.9952,
     nearest:"Javier Municipal Evacuation Center in Brgy. Sta. Cruz (4.90 km W)",
-    notes:"Coastal and Bito River outlet; low-lying river mouth inundation."
+    notes:"Coastal and Bito River outlet (~6.8 m ASL); low-lying river mouth inundation."
   },
   {
-    category:"Flood", risk:"High",
-    name:"Brgy. Calzada", barangay:"Calzada",
-    lat:10.7773, lng:124.9994,
+    category:"Flood",
+    subcategory:"Flood-Prone Area",
+    risk:"High",
+    name:"Brgy. Calzada",
+    barangay:"Calzada",
+    lat:10.7773,
+    lng:124.9994,
     nearest:"Javier Municipal Evacuation Center in Brgy. Sta. Cruz (5.36 km W)",
-    notes:"Coastal plain bordering Leyte Gulf and the Bito River drainage basin."
+    notes:"Coastal plain (~8.2 m ASL); borders Leyte Gulf and Bito River drainage basin."
   },
   {
-    category:"Flood", risk:"Moderate",
-    name:"Brgy. Odiong", barangay:"Odiong",
-    lat:10.7529, lng:124.9212,
+    category:"Flood",
+    subcategory:"Flood-Prone Area",
+    risk:"Moderate",
+    name:"Brgy. Odiong",
+    barangay:"Odiong",
+    lat:10.7529,
+    lng:124.9212,
     nearest:"Manlilisid Elementary School / Covered Court (2.13 km E)",
-    notes:"Riverine valley along Sangat and Bito river tributaries."
+    notes:"Riverine valley (~29.6 m ASL); sits along Sangat and Bito river tributaries."
   },
   {
-    category:"Flood", risk:"Moderate",
-    name:"Brgy. Rizal", barangay:"Rizal",
-    lat:10.7778, lng:124.9565,
+    category:"Flood",
+    subcategory:"Flood-Prone Area",
+    risk:"Moderate",
+    name:"Brgy. Rizal",
+    barangay:"Rizal",
+    lat:10.7778,
+    lng:124.9565,
     nearest:"Javier Municipal Evacuation Center in Brgy. Sta. Cruz (0.75 km NW)",
-    notes:"Lake Bito basin margin; agricultural plain west of Lake Bito."
+    notes:"Lake Bito basin margin (~18.3 m ASL); agricultural plain west of Lake Bito."
   },
   {
-    category:"Flood", risk:"Low",
-    name:"Brgy. Poblacion Zone 2", barangay:"Poblacion Zone 2",
-    lat:10.7904, lng:124.9355,
-    nearest:"Javier Central School or Javier National High School",
-    notes:"Urban town center; localized street drainage accumulation during heavy rain."
+    category:"Flood",
+    subcategory:"Flood-Prone Area",
+    risk:"Low",
+    name:"Brgy. Poblacion Zone 2",
+    barangay:"Poblacion Zone 2",
+    lat:10.7904,
+    lng:124.9355,
+    nearest:"Javier Central School (0.27 km NE) or Javier National High School (0.46 km SE)",
+    notes:"Urban town center (~33.2 m ASL); localized street drainage accumulation during heavy rain."
   },
   {
-    category:"Landslide", risk:"High",
-    name:"Brgy. Guindapunan", barangay:"Guindapunan",
-    lat:10.7588, lng:124.9009,
+    category:"Landslide",
+    subcategory:"Landslide-Prone Area",
+    risk:"High",
+    name:"Brgy. Guindapunan",
+    barangay:"Guindapunan",
+    lat:10.7588,
+    lng:124.9009,
     nearest:"Manlilisid Elementary School / Covered Court (4.39 km E)",
-    notes:"Highland divide; steep roadcuts in upper Cadac-an/Bito watershed."
+    notes:"Highland divide (~312.8 m ASL); steep roadcuts in upper Cadac-an/Bito watershed."
   },
   {
-    category:"Landslide", risk:"High",
-    name:"Brgy. Manarug", barangay:"Manarug",
-    lat:10.8173, lng:124.9007,
+    category:"Landslide",
+    subcategory:"Landslide-Prone Area",
+    risk:"High",
+    name:"Brgy. Manarug",
+    barangay:"Manarug",
+    lat:10.8173,
+    lng:124.9007,
     nearest:"Brgy. Binulho Evacuation Center (1.72 km SE)",
-    notes:"Northwestern upland; steep mountain slopes near Mount Mahagnao."
+    notes:"Northwestern upland (~96.4 m ASL); steep mountain slopes near Mount Mahagnao."
   },
   {
-    category:"Landslide", risk:"High",
-    name:"Brgy. Caraye", barangay:"Caraye",
-    lat:10.7202, lng:124.9256,
+    category:"Landslide",
+    subcategory:"Landslide-Prone Area",
+    risk:"High",
+    name:"Brgy. Caraye",
+    barangay:"Caraye",
+    lat:10.7202,
+    lng:124.9256,
     nearest:"Manlilisid Elementary School / Covered Court (4.04 km NNE)",
-    notes:"Southern upland; steep terrain along Buga River and Abuyog boundary."
+    notes:"Southern upland (~86.0 m ASL); steep terrain along Buga River and Abuyog boundary."
   },
   {
-    category:"Landslide", risk:"Moderate",
-    name:"Brgy. Binulho Slopes", barangay:"Binulho",
-    lat:10.809, lng:124.914,
+    category:"Landslide",
+    subcategory:"Landslide-Prone Area",
+    risk:"Moderate",
+    name:"Brgy. Binulho Slopes",
+    barangay:"Binulho",
+    lat:10.809,
+    lng:124.914,
     nearest:"Brgy. Binulho Evacuation Center (0.35 km S)",
     notes:"Western mountain range; steep highland slopes bordering Baybay mountain divide."
   },
   {
-    category:"Landslide", risk:"Moderate",
-    name:"Brgy. Laray", barangay:"Laray",
-    lat:10.7973, lng:124.9244,
+    category:"Landslide",
+    subcategory:"Landslide-Prone Area",
+    risk:"Moderate",
+    name:"Brgy. Laray",
+    barangay:"Laray",
+    lat:10.7973,
+    lng:124.9244,
     nearest:"Javier Central School (1.58 km ESE)",
-    notes:"Western foothill; sloping terrain transitioning toward western ridges."
+    notes:"Western foothill (~51.6 m ASL); sloping terrain transitioning toward western ridges."
   },
   {
-    category:"Landslide", risk:"Low",
-    name:"Brgy. Malitbogay", barangay:"Malitbogay",
-    lat:10.7755, lng:124.923,
+    category:"Landslide",
+    subcategory:"Landslide-Prone Area",
+    risk:"Low",
+    name:"Brgy. Malitbogay",
+    barangay:"Malitbogay",
+    lat:10.7755,
+    lng:124.923,
     nearest:"Javier National High School (2.35 km NE)",
-    notes:"Interior foothill; rolling slopes along upper river valleys."
+    notes:"Interior foothill (~34.6 m ASL); rolling slopes along upper river valleys."
   },
   {
-    category:"Evacuation Center", risk:"Safe",
-    name:"Javier Municipal Evacuation Center", barangay:"Santa Cruz",
-    lat:10.781, lng:124.9505,
+    category:"Evacuation Center",
+    subcategory:"Primary Municipal Hub",
+    risk:"Safe",
+    name:"Javier Municipal Evacuation Center",
+    barangay:"Santa Cruz",
+    lat:10.781,
+    lng:124.9505,
     nearest:"",
-    notes:"Estimated capacity: 400–500 persons."
+    notes:"Capacity: ~400–500 persons (~100 families); DPWH-built standard multi-purpose evacuation hub."
   },
   {
-    category:"Evacuation Center", risk:"Safe",
-    name:"Brgy. Binulho Evacuation Center", barangay:"Binulho",
-    lat:10.8065, lng:124.9145,
+    category:"Evacuation Center",
+    subcategory:"Designated Shelter",
+    risk:"Safe",
+    name:"Brgy. Binulho Evacuation Center",
+    barangay:"Binulho",
+    lat:10.8065,
+    lng:124.9145,
     nearest:"",
-    notes:"Estimated capacity: 150–250 persons."
+    notes:"Capacity: ~150–250 persons (~30–50 families); dedicated highland barangay shelter."
   },
   {
-    category:"Evacuation Center", risk:"Safe",
-    name:"Javier National High School", barangay:"Poblacion Zone 1",
-    lat:10.789, lng:124.9395,
+    category:"Evacuation Center",
+    subcategory:"Designated School Shelter",
+    risk:"Safe",
+    name:"Javier National High School",
+    barangay:"Poblacion Zone 1",
+    lat:10.789,
+    lng:124.9395,
     nearest:"",
-    notes:"Estimated capacity: 600–900 persons."
+    notes:"Capacity: ~600–900 persons (~120–180 families); primary secondary school evacuation campus."
   },
   {
-    category:"Evacuation Center", risk:"Safe",
-    name:"Javier Central School", barangay:"Poblacion Zone 1",
-    lat:10.7916, lng:124.9376,
+    category:"Evacuation Center",
+    subcategory:"Designated School Shelter",
+    risk:"Safe",
+    name:"Javier Central School",
+    barangay:"Poblacion Zone 1",
+    lat:10.7916,
+    lng:124.9376,
     nearest:"",
-    notes:"Estimated capacity: 500–750 persons."
+    notes:"Capacity: ~500–750 persons (~100–150 families); central elementary school shelter."
   },
   {
-    category:"Evacuation Center", risk:"Safe",
-    name:"Manlilisid Elementary School / Court", barangay:"Manlilisid",
-    lat:10.7533, lng:124.9407,
+    category:"Evacuation Center",
+    subcategory:"Designated School Shelter",
+    risk:"Safe",
+    name:"Manlilisid Elementary School / Court",
+    barangay:"Manlilisid",
+    lat:10.7533,
+    lng:124.9407,
     nearest:"",
-    notes:"Estimated capacity: 250–400 persons."
+    notes:"Capacity: ~250–400 persons (~50–80 families); designated southern valley shelter."
   }
 ];
 
-// BUILD GEOJSON FROM THE DATA
+// ========================================
+// BUILD GEOJSON
+// ========================================
+
 const javierGeoJSON = {
   type:"FeatureCollection",
   name:"Javier_Leyte_Hazard_and_Evacuation",
@@ -151,18 +231,22 @@ const javierGeoJSON = {
     },
     properties:{
       Category:item.category,
+      Subcategory:item.subcategory,
       Risk_or_Status:item.risk,
       Name:item.name,
       Barangay:item.barangay,
       Latitude:item.lat,
       Longitude:item.lng,
-      Nearest_Evacuation:item.nearest,
+      Nearest_Evacuation:item.nearest || null,
       Capacity_or_Notes:item.notes
     }
   }))
 };
 
+// ========================================
 // MAP SETUP
+// ========================================
+
 const javierCenter = [10.7780,124.9450];
 
 const map = L.map("map").setView(javierCenter,12);
@@ -197,7 +281,10 @@ L.control.layers({
   "Satellite Imagery":satLayer
 }).addTo(map);
 
+// ========================================
 // HELPERS
+// ========================================
+
 function getCategory(item) {
   return item.properties.Category;
 }
@@ -222,7 +309,10 @@ function getLng(item) {
   return item.properties.Longitude;
 }
 
+// ========================================
 // RISK COLORS
+// ========================================
+
 function getRiskPalette(risk) {
   const colors = {
     High:{
@@ -249,7 +339,10 @@ function getRiskPalette(risk) {
   };
 }
 
+// ========================================
 // MARKER CREATION
+// ========================================
+
 function createMinimalIcon(
   strokeHex,
   fillRgba,
@@ -318,14 +411,21 @@ function getMarkerVisual(item) {
     );
   }
 
+  // MUNICIPAL COMPOUND MARKERS
   return createMinimalIcon(
     "#7c3aed",
     "rgba(124,58,237,0.24)",
-    "pin-hub",22,true,true
+    "pin-hub",
+    22,
+    true,
+    true
   );
 }
 
+// ========================================
 // POPUP DETAILS
+// ========================================
+
 function buildPopup(item) {
   const pal = getRiskPalette(getRisk(item));
 
@@ -343,6 +443,11 @@ function buildPopup(item) {
   const heading = document.createElement("h3");
   heading.textContent = getName(item);
   box.appendChild(heading);
+
+  const subcategory = document.createElement("p");
+  subcategory.textContent =
+    "Subcategory: " + item.properties.Subcategory;
+  box.appendChild(subcategory);
 
   const location = document.createElement("p");
   location.textContent =
@@ -373,7 +478,10 @@ function buildPopup(item) {
   return box;
 }
 
+// ========================================
 // MAP MARKERS AND DIRECTORY
+// ========================================
+
 const markersLayer = L.layerGroup().addTo(map);
 
 function updateMap() {
@@ -439,7 +547,10 @@ function updateMap() {
   });
 }
 
+// ========================================
 // FILTER EVENTS
+// ========================================
+
 document.querySelectorAll(".layer-filter")
   .forEach(cb => {
     cb.addEventListener("change",updateMap);
@@ -448,13 +559,19 @@ document.querySelectorAll(".layer-filter")
 document.getElementById("risk-filter")
   .addEventListener("change",updateMap);
 
+// ========================================
 // RESET MAP
+// ========================================
+
 document.getElementById("btn-reset-view")
   .addEventListener("click",() => {
     map.flyTo(javierCenter,12,{duration:0.8});
   });
 
+// ========================================
 // DOWNLOAD FILE FUNCTION
+// ========================================
+
 function downloadFile(content,filename,mimeType) {
   const blob = new Blob(
     [content],
@@ -476,7 +593,10 @@ function downloadFile(content,filename,mimeType) {
   },1000);
 }
 
+// ========================================
 // DOWNLOAD GEOJSON
+// ========================================
+
 document.getElementById("download-geojson")
   .addEventListener("click",() => {
     downloadFile(
@@ -486,7 +606,10 @@ document.getElementById("download-geojson")
     );
   });
 
+// ========================================
 // DOWNLOAD CSV
+// ========================================
+
 function escapeCSV(value) {
   const text = String(value ?? "");
   return '"' + text.replace(/"/g,'""') + '"';
@@ -497,6 +620,7 @@ document.getElementById("download-csv")
 
     const headers = [
       "Category",
+      "Subcategory",
       "Risk_or_Status",
       "Name",
       "Barangay",
@@ -506,8 +630,9 @@ document.getElementById("download-csv")
       "Capacity_or_Notes"
     ];
 
-    const rows = records.map(item => [
+    const rowsForCSV = records.map(item => [
       item.category,
+      item.subcategory,
       item.risk,
       item.name,
       item.barangay,
@@ -517,10 +642,12 @@ document.getElementById("download-csv")
       item.notes
     ]);
 
-    const csv = [
+    const csv = "\uFEFF" + [
       headers.map(escapeCSV).join(","),
-      ...rows.map(row => row.map(escapeCSV).join(","))
-    ].join("\n");
+      ...rowsForCSV.map(row =>
+        row.map(escapeCSV).join(",")
+      )
+    ].join("\r\n");
 
     downloadFile(
       csv,
@@ -529,5 +656,12 @@ document.getElementById("download-csv")
     );
   });
 
+// ========================================
 // RUN MAP
+// ========================================
+
 updateMap();
+
+setTimeout(() => {
+  map.invalidateSize();
+},300);
