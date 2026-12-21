@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,6 +58,11 @@
           <input type="checkbox" class="layer-filter" value="Evacuation Center" checked>
           Evacuation Centers (5)
         </label>
+
+        <label>
+          <input type="checkbox" class="layer-filter" value="Municipal Compound" checked>
+          Municipal Compound (2)
+        </label>
       </div>
 
       <div class="select-wrap">
@@ -67,6 +73,8 @@
           <option value="Moderate">Moderate Risk Only</option>
           <option value="Low">Low Risk Only</option>
           <option value="Safe">Safe (Evacuation Centers)</option>
+          <option value="Civic / Command">Civic / Command</option>
+          <option value="Civic / Compound">Civic / Compound</option>
         </select>
       </div>
     </section>
@@ -96,7 +104,6 @@
       <ul id="feature-list" class="dir-list"></ul>
     </section>
 
-    <!-- DOWNLOAD SECTION AT THE BOTTOM -->
     <section class="glass-card download-section">
       <h2>Download Data</h2>
       <p>Download the hazard and evacuation data used in this WebGIS.</p>
