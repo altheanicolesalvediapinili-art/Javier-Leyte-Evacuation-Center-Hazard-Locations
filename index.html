@@ -2,14 +2,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Javier, Leyte Interactive Hazard & Evacuation WebGIS</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
   <div id="map"></div>
 
   <header class="floating-topbar">
@@ -26,43 +25,21 @@
   </header>
 
   <aside class="floating-drawer">
-
     <section class="glass-card cmd-highlight">
       <h2>Municipal Command Compound</h2>
       <p class="cmd-title">Javier Municipal Hall / MDRRMO (New Bldg.)</p>
-      <p class="cmd-coords">10.79443° N, 124.93571° E</p>
-      <p class="cmd-sub">
-        <strong>Old Municipal Bldg.:</strong>
-        10.79422° N, 124.93597° E
-      </p>
-      <button id="btn-reset-view" class="btn-editorial">
-        Center on Javier (Study Area)
-      </button>
+      <p class="cmd-coords">10.79443&deg; N, 124.93571&deg; E (10&deg;47&prime;40&Prime;N, 124&deg;56&prime;09&Prime;E)</p>
+      <p class="cmd-sub"><strong>Old Municipal Bldg.:</strong> 10.79422&deg; N, 124.93597&deg; E</p>
+      <button id="btn-reset-view" class="btn-editorial">Center on Javier (Study Area)</button>
     </section>
 
     <section class="glass-card">
       <h2>Layer &amp; Risk Controls</h2>
-
       <div class="checkbox-stack">
-        <label>
-          <input type="checkbox" class="layer-filter" value="Flood" checked>
-          Flood-Prone Zones (6)
-        </label>
-
-        <label>
-          <input type="checkbox" class="layer-filter" value="Landslide" checked>
-          Landslide-Prone Areas (6)
-        </label>
-
-        <label>
-          <input type="checkbox" class="layer-filter" value="Evacuation Center" checked>
-          Evacuation Centers (5)
-        </label>
-
-        <label>
-          <input type="checkbox" class="layer-filter" value="Municipal Compound" checked>
-          Municipal Compound (2)
-        </label>
+        <label><input type="checkbox" class="layer-filter" value="Flood" checked /> Flood-Prone Zones (6)</label>
+        <label><input type="checkbox" class="layer-filter" value="Landslide" checked /> Landslide-Prone Areas (6)</label>
+        <label><input type="checkbox" class="layer-filter" value="Evacuation Center" checked /> Evacuation Centers (5)</label>
+        <label><input type="checkbox" class="layer-filter" value="Municipal Compound" checked /> Municipal Compound (2)</label>
       </div>
 
       <div class="select-wrap">
@@ -73,82 +50,88 @@
           <option value="Moderate">Moderate Risk Only</option>
           <option value="Low">Low Risk Only</option>
           <option value="Safe">Safe (Evacuation Centers)</option>
-          <option value="Civic / Command">Civic / Command</option>
-          <option value="Civic / Compound">Civic / Compound</option>
         </select>
       </div>
     </section>
 
-   <section class="glass-card">
-  <h2>Map Legend</h2>
+    <!-- UPDATED MAP LEGEND: MATCHES THE ACTUAL MAP MARKERS -->
+    <section class="glass-card">
+      <h2>Map Legend</h2>
 
-  <ul class="legend-grid">
-    <li>
-      <span class="leg-min min-circle"></span>
-      Flood-Prone Zone
-    </li>
+      <ul class="legend-grid">
+        <li>
+          <span class="leg-min min-circle legend-high"></span>
+          Flood-Prone Zone - High
+        </li>
+        <li>
+          <span class="leg-min min-circle legend-moderate"></span>
+          Flood-Prone Zone - Moderate
+        </li>
+        <li>
+          <span class="leg-min min-circle legend-low"></span>
+          Flood-Prone Zone - Low
+        </li>
 
-    <li>
-      <span class="leg-min min-diamond"></span>
-      Landslide-Prone Area
-    </li>
+        <li>
+          <span class="leg-min min-diamond legend-high"></span>
+          Landslide-Prone Area - High
+        </li>
+        <li>
+          <span class="leg-min min-diamond legend-moderate"></span>
+          Landslide-Prone Area - Moderate
+        </li>
+        <li>
+          <span class="leg-min min-diamond legend-low"></span>
+          Landslide-Prone Area - Low
+        </li>
 
-    <li>
-      <span class="leg-min min-square"></span>
-      Designated Shelter
-    </li>
+        <li>
+          <span class="leg-min min-square"></span>
+          Evacuation Center
+        </li>
+        <li>
+          <span class="leg-min min-hub"></span>
+          Municipal Evacuation Hub
+        </li>
+        <li>
+          <span class="leg-min min-cmd-new"></span>
+          Municipal Hall / MDRRMO (New Bldg.)
+        </li>
+        <li>
+          <span class="leg-min min-cmd-old"></span>
+          Old Municipal Building
+        </li>
+      </ul>
 
-    <li>
-      <span class="leg-min min-hub"></span>
-      Municipal Evacuation Hub
-    </li>
-
-    <li>
-      <span class="leg-min min-cmd-new"></span>
-      Municipal Hall / MDRRMO (New)
-    </li>
-
-    <li>
-      <span class="leg-min min-cmd-old"></span>
-      Old Municipal Building
-    </li>
-  </ul>
-
-  <div class="risk-bar">
-    <span class="r-tag r-high">High</span>
-    <span class="r-tag r-mod">Moderate</span>
-    <span class="r-tag r-low">Low</span>
-    <span class="r-tag r-safe">Safe</span>
-  </div>
-</section>
+      <div class="risk-bar">
+        <span class="r-tag r-high">High</span>
+        <span class="r-tag r-mod">Moderate</span>
+        <span class="r-tag r-low">Low</span>
+        <span class="r-tag r-safe">Safe</span>
+      </div>
+    </section>
 
     <section class="glass-card list-card">
       <h2>Directory (<span id="feature-count">0</span>)</h2>
       <ul id="feature-list" class="dir-list"></ul>
     </section>
 
-    <section class="glass-card download-section">
+    <section class="glass-card data-downloads">
       <h2>Download Data</h2>
-      <p>Download the hazard and evacuation data used in this WebGIS.</p>
-
-      <button id="download-geojson" class="download-btn">
-        Download GeoJSON
-      </button>
-
-      <button id="download-csv" class="download-btn">
-        Download CSV
-      </button>
+      <p>Save the mapped feature data to your computer.</p>
+      <div class="download-links">
+        <button id="download-geojson" class="download-btn" type="button">Download GeoJSON</button>
+        <button id="download-csv" class="download-btn" type="button">Download CSV</button>
+      </div>
     </section>
 
     <footer class="drawer-footer">
       <span>Geodetic Engineering WebGIS &bull; Javier, Leyte</span>
       <span>Sources: Javier MDRRMO, MGB VIII, DPWH &amp; DepEd</span>
     </footer>
-
   </aside>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js"></script>
-
 </body>
 </html>
